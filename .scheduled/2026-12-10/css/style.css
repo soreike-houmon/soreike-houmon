@@ -1653,3 +1653,42 @@ body.is-article {
   padding: 14px 16px 0;
   font-size: 17px;
 }
+
+/* =========================================================
+   口コミ（トップ 1-4-2。2026-12-01 Googleマップを横に追加）
+   PCは左右2列、スマホは上下。色はDESIGN.mdの既存色だけ
+   ========================================================= */
+.review-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+@media (min-width: 761px) {
+  .review-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.review-title {
+  margin: 0 0 10px;
+  color: #0068B3;
+  font-size: 18px;
+}
+.review-title::before {
+  content: "◆ ";
+}
+.gmaps-review-box {
+  height: 440px;
+  overflow: auto;
+  border: 1px solid #DDEAF4;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+.gmaps-review-box gmp-place-details {
+  width: 100%;
+}
+.review-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
