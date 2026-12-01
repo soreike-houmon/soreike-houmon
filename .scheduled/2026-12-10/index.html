@@ -213,9 +213,35 @@
         </div>
         <div class="review-col">
           <h3 class="review-title">Googleマップ</h3>
-          <p>Googleマップに寄せられた口コミは、こちらからご覧いただけます。</p>
+          <div class="gmaps-review-box">
+            <gmp-place-details>
+              <gmp-place-details-place-request place="ChIJFWGI-fLhAGARIpTcZ676dWI"></gmp-place-details-place-request>
+              <gmp-place-rating></gmp-place-rating>
+              <gmp-place-reviews></gmp-place-reviews>
+            </gmp-place-details>
+          </div>
           <p class="review-links"><a href="https://www.google.com/maps/place/?q=place_id:ChIJFWGI-fLhAGARIpTcZ676dWI" class="btn btn-secondary" target="_blank" rel="noopener">Googleマップで口コミを見る</a> <a href="https://search.google.com/local/writereview?placeid=ChIJFWGI-fLhAGARIpTcZ676dWI" class="btn btn-secondary" target="_blank" rel="noopener">口コミを書く</a></p>
           <p class="note">Googleマップ（外部のサイト）が開きます。</p>
+          <script>
+          (function(){
+            var box = document.querySelector(".gmaps-review-box");
+            if (!box) return;
+            var done = false;
+            function load(){
+              if (done) return; done = true;
+              var s = document.createElement("script");
+              s.src = "https://maps.googleapis.com/maps/api/js?key=AIzaSyD6ukATm7SiuOYytFozXWszA4dw6ajONkY&v=weekly&libraries=places&loading=async&language=ja&region=JP";
+              s.async = true;
+              document.head.appendChild(s);
+            }
+            if ("IntersectionObserver" in window) {
+              var io = new IntersectionObserver(function(es){
+                if (es.some(function(e){ return e.isIntersecting; })) { io.disconnect(); load(); }
+              }, {rootMargin: "300px"});
+              io.observe(box);
+            } else { load(); }
+          })();
+          </script>
         </div>
       </div>
     </div>
