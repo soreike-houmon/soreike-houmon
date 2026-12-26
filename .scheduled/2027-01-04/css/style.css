@@ -507,12 +507,17 @@ address {
   margin: 0;
   font-size: 14px;
 }
+/* 2026-12-26 青い地の上の注記（年内の訪問など）が読めなかったため白に */
+.hero .note {
+  margin: 0;
+  color: #FFFFFF;
+}
 @media (max-width: 760px) {
   .hero {
     padding: 32px 16px 32px;
   }
   .hero-title {
-    font-size: 27px;
+    font-size: min(27px, 6.9vw); /* 2026-12-26 せまいスマホで「きゅう」が途中で折れないように */
   }
   .hero .btn {
     max-width: none;
