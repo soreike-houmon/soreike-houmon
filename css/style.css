@@ -5,6 +5,39 @@
    見本：https://claude.ai/artifact/Jb9digpGbqqo5NpReVE36G の「D案」
    ========================================================= */
 
+/* ---------- 共通の値（色・角丸）。ここだけを直せば全ページに反映される。
+   色の番号は、下のルールの中に直接書かない（_build/check_design.py が確かめる） ---------- */
+:root {
+  --c-bg: #FAF7F2; /* 地（生成り） */
+  --c-white: #FFFFFF; /* 白の帯・箱 */
+  --c-text: #222222; /* 文字 */
+  --c-text-sub: #444444; /* 補足の文字 */
+  --c-blue: #0068B3; /* 見出し・リンク・副ボタン・フッター */
+  --c-blue-dark: #003A66; /* メニュー・ラベルの文字 */
+  --c-blue-line: #009EFF; /* 線・●・アイコンだけ（文字には使わない） */
+  --c-blue-pale: #EEF5FB; /* うすい青の地 */
+  --c-blue-shadow: #9CC8E8; /* 副ボタンの影 */
+  --c-border: #DDEAF4; /* 箱の枠・区切り線 */
+  --c-border-menu: #CFE0EE; /* メニューのボタンの枠 */
+  --c-menu-shadow: #DCE8F2; /* メニューのボタンの影 */
+  --c-orange: #C8420B; /* 主ボタン・電話番号・Q・必須・リンクのホバー */
+  --c-orange-line: #E8590C; /* 枠・フォーカスの線・▶だけ（文字と白文字の地には使わない） */
+  --c-orange-dark: #8F3304; /* 主ボタンの影・ホバー */
+  --c-amber: #A04A00; /* 訪問エリア・今いるページの文字 */
+  --c-amber-line: #F3C98B; /* 訪問エリアの枠 */
+  --c-amber-pale: #FFF8EC; /* 今いるページの地 */
+  --c-cta-bg: #FFFDF5; /* 申し込みの箱の地 */
+  --c-on-blue-hover: #FFE8D6; /* 青い地の上のリンクのホバー */
+  --c-hero-dark: #10324F; /* 写真の下地（中くらいの画面） */
+  --c-input-border: #7890A4; /* 入力欄の枠 */
+  --c-gray-bg: #E4E4E4; /* 「任意」の札 */
+  --c-error: #C62828; /* 送信エラー */
+  --r-tag: 6px; /* 札・Q／A */
+  --r-input: 10px; /* 入力欄・メニューのボタン */
+  --r-box: 14px; /* ボタン・Q&A・流れ・表の箱 */
+  --r-card: 16px; /* カード・写真・申し込みの箱 */
+}
+
 /* ---------- 基本 ---------- */
 *,
 *::before,
@@ -17,8 +50,8 @@ html {
 }
 body {
   margin: 0;
-  background: #FAF7F2;
-  color: #222222;
+  background: var(--c-bg);
+  color: var(--c-text);
   font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
   font-size: 17px;
   line-height: 1.85;
@@ -31,6 +64,13 @@ h1, h2, h3 {
   margin: 0;
   font-weight: bold;
   line-height: 1.45;
+}
+/* 見出しとボタンは、ことばの途中で折り返さない（対応していないブラウザでは今までどおり） */
+h1, h2, h3,
+.section-title,
+.btn {
+  text-wrap: balance;
+  word-break: auto-phrase;
 }
 p {
   margin: 0 0 1em;
@@ -47,10 +87,10 @@ img {
   height: auto;
 }
 a {
-  color: #0068B3;
+  color: var(--c-blue);
 }
 a:hover {
-  color: #D9480F;
+  color: var(--c-orange);
 }
 strong, b {
   font-weight: bold;
@@ -59,7 +99,7 @@ address {
   font-style: normal;
 }
 :focus-visible {
-  outline: 3px solid #E8590C;
+  outline: 3px solid var(--c-orange-line);
   outline-offset: 2px;
 }
 .icon {
@@ -85,8 +125,8 @@ address {
    ヘッダー（全ページ共通）
    ========================================================= */
 .site-header {
-  background: #FFFFFF;
-  border-bottom: 3px solid #009EFF;
+  background: var(--c-white);
+  border-bottom: 3px solid var(--c-blue-line);
 }
 .header-inner {
   display: flex;
@@ -116,13 +156,13 @@ address {
 }
 .header-nav a {
   display: inline-block;
-  padding: 6px 0;
-  color: #003A66;
+  padding: 8px 0;
+  color: var(--c-blue-dark);
   text-decoration: none;
 }
 .header-nav a:hover,
 .header-nav a[aria-current="page"] {
-  color: #D9480F;
+  color: var(--c-orange);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -135,19 +175,20 @@ address {
   margin: 0;
 }
 .header-label {
-  color: #003A66;
+  color: var(--c-blue-dark);
   font-size: 13px;
   font-weight: bold;
 }
 .header-tel a {
-  color: #D9480F;
+  padding: 8px 0;
+  color: var(--c-orange);
   font-size: 24px;
   font-weight: bold;
   text-decoration: none;
   white-space: nowrap;
 }
 .header-hours {
-  color: #444444;
+  color: var(--c-text-sub);
   font-size: 12px;
 }
 .header-menu-btn {
@@ -181,11 +222,11 @@ address {
     gap: 1px;
     width: 52px;
     height: 52px;
-    background: #FFFFFF;
-    border: 2px solid #CFE0EE;
-    border-radius: 10px;
-    color: #0068B3;
-    font-size: 10px;
+    background: var(--c-white);
+    border: 2px solid var(--c-border-menu);
+    border-radius: var(--r-input);
+    color: var(--c-blue);
+    font-size: 11px;
     font-weight: bold;
     line-height: 1;
     text-decoration: none;
@@ -194,6 +235,19 @@ address {
 @media (max-width: 360px) {
   .header-hours {
     display: none;
+  }
+}
+/* 幅のせまいスマホ（320pxなど）：メニューボタンが画面の外にはみ出さないように */
+@media (max-width: 350px) {
+  .header-inner {
+    gap: 6px;
+    padding: 8px;
+  }
+  .brand img {
+    height: 32px;
+  }
+  .header-tel a {
+    font-size: 17px;
   }
 }
 
@@ -208,10 +262,10 @@ address {
   padding-bottom: 32px;
 }
 .bg-white {
-  background: #FFFFFF;
+  background: var(--c-white);
 }
 .bg-sub {
-  background: #FAF7F2;
+  background: var(--c-bg);
 }
 .container {
   max-width: 1160px;
@@ -230,16 +284,23 @@ address {
   }
 }
 
+/* 同じ地の色の区切りが続くときは、余白を二重にしない */
+.bg-white + .section.bg-white,
+body:not(.is-article) .section:not(.bg-white) + .section:not(.bg-white) {
+  padding-top: 0;
+}
+
 /* 見出し：「■ 〜」の塗りの帯 */
 .section-title,
 .series-title {
   margin: 0 0 20px;
   padding: 10px 16px;
-  background: #0068B3;
-  border-left: 10px solid #009EFF;
+  background: var(--c-blue);
+  border-left: 10px solid var(--c-blue-line);
   border-radius: 8px;
-  color: #FFFFFF;
+  color: var(--c-white);
   font-size: 21px;
+  font-weight: bold;
   line-height: 1.45;
 }
 .section-title::before,
@@ -260,7 +321,7 @@ address {
 .card-title,
 .contact-box-title,
 .news-article-title {
-  color: #0068B3;
+  color: var(--c-blue);
   font-size: 19px;
   line-height: 1.5;
 }
@@ -268,7 +329,7 @@ address {
 .policy h3 {
   margin: 28px 0 10px;
   padding-bottom: 4px;
-  border-bottom: 2px solid #DDEAF4;
+  border-bottom: 2px solid var(--c-border);
 }
 .article-h3::before,
 .policy h3::before {
@@ -276,7 +337,7 @@ address {
 }
 .note {
   margin-top: 12px;
-  color: #444444;
+  color: var(--c-text-sub);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -284,11 +345,11 @@ address {
 /* ページの見出し（下層） */
 .page-hero {
   padding: 28px 16px 30px;
-  background: #0068B3;
-  color: #FFFFFF;
+  background: var(--c-blue);
+  color: var(--c-white);
 }
 .page-title {
-  color: #FFFFFF;
+  color: var(--c-white);
   font-size: 28px;
   line-height: 1.45;
 }
@@ -297,13 +358,16 @@ address {
   font-size: 16px;
 }
 .page-hero a {
-  color: #FFFFFF;
+  color: var(--c-white);
 }
 .page-hero a:hover {
-  color: #FFE8D6;
+  color: var(--c-on-blue-hover);
 }
 .page-hero :focus-visible {
-  outline-color: #FFFFFF;
+  outline-color: var(--c-white);
+}
+.breadcrumb a {
+  padding: 8px 0;
 }
 .breadcrumb {
   margin-bottom: 8px;
@@ -324,9 +388,9 @@ address {
   display: inline-block;
   margin: 0 0 8px;
   padding: 0 10px;
-  background: #FFFFFF;
-  border-radius: 6px;
-  color: #0068B3;
+  background: var(--c-white);
+  border-radius: var(--r-tag);
+  color: var(--c-blue);
   font-size: 14px;
   font-weight: bold;
 }
@@ -365,11 +429,11 @@ address {
   gap: 0 8px;
   min-height: 56px;
   padding: 10px 24px;
-  background: #FFFFFF;
-  border: 2px solid #0068B3;
-  border-radius: 14px;
-  box-shadow: 0 4px 0 #9CC8E8;
-  color: #0068B3;
+  background: var(--c-white);
+  border: 2px solid var(--c-blue);
+  border-radius: var(--r-box);
+  box-shadow: 0 4px 0 var(--c-blue-shadow);
+  color: var(--c-blue);
   font-family: inherit;
   font-size: 18px;
   font-weight: bold;
@@ -379,30 +443,30 @@ address {
   cursor: pointer;
 }
 .btn:hover {
-  color: #0068B3;
-  background: #F2F8FD;
+  color: var(--c-blue);
+  background: var(--c-blue-pale);
 }
 .btn:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 #9CC8E8;
+  box-shadow: 0 1px 0 var(--c-blue-shadow);
 }
 .btn-primary {
-  background: #E8590C;
-  border-color: #E8590C;
-  box-shadow: 0 4px 0 #A63D05;
-  color: #FFFFFF;
+  background: var(--c-orange);
+  border-color: var(--c-orange);
+  box-shadow: 0 4px 0 var(--c-orange-dark);
+  color: var(--c-white);
 }
 .btn-primary::before {
   content: "≫ ";
   white-space: pre;
 }
 .btn-primary:hover {
-  background: #D9480F;
-  border-color: #D9480F;
-  color: #FFFFFF;
+  background: var(--c-orange-dark);
+  border-color: var(--c-orange-dark);
+  color: var(--c-white);
 }
 .btn-primary:active {
-  box-shadow: 0 1px 0 #A63D05;
+  box-shadow: 0 1px 0 var(--c-orange-dark);
 }
 .btn:disabled {
   cursor: wait;
@@ -417,6 +481,10 @@ address {
 .btn-group-center {
   justify-content: center;
 }
+/* 文字だけのリンクは、並びを変えずに上下の押せる範囲だけを広げる */
+.text-link {
+  padding: 10px 0;
+}
 .text-link::before {
   content: "→ ";
 }
@@ -425,11 +493,7 @@ address {
   text-align: right;
 }
 @media (max-width: 760px) {
-  .btn-group .btn,
-  .contact-box .btn,
-  .audience .btn,
-  .form-submit .btn,
-  .recruit-band .btn {
+  .btn {
     width: 100%;
   }
 }
@@ -439,8 +503,8 @@ address {
    ========================================================= */
 .hero {
   padding: 48px 16px 44px;
-  background: #0068B3;
-  color: #FFFFFF;
+  background: var(--c-blue);
+  color: var(--c-white);
 }
 .hero-inner {
   display: flex;
@@ -457,7 +521,7 @@ address {
 }
 .hero-title {
   margin: 0;
-  color: #FFFFFF;
+  color: var(--c-white);
   font-size: 40px;
   line-height: 1.4;
 }
@@ -466,13 +530,13 @@ address {
   font-size: 16px;
 }
 .hero a:not(.btn) {
-  color: #FFFFFF;
+  color: var(--c-white);
 }
 .hero a:not(.btn):hover {
-  color: #FFE8D6;
+  color: var(--c-on-blue-hover);
 }
 .hero :focus-visible {
-  outline-color: #FFFFFF;
+  outline-color: var(--c-white);
 }
 .hero-tags {
   display: flex;
@@ -484,9 +548,9 @@ address {
 }
 .hero-tags li {
   padding: 2px 10px;
-  background: #FFFFFF;
-  border-radius: 6px;
-  color: #0068B3;
+  background: var(--c-white);
+  border-radius: var(--r-tag);
+  color: var(--c-blue);
   font-size: 14px;
   font-weight: bold;
 }
@@ -501,7 +565,7 @@ address {
   max-width: 320px;
 }
 .hero .btn-secondary {
-  box-shadow: 0 4px 0 #003A66;
+  box-shadow: 0 4px 0 var(--c-blue-dark);
 }
 .hero-hours {
   margin: 0;
@@ -510,7 +574,7 @@ address {
 /* 2026-12-26 青い地の上の注記（年内の訪問など）が読めなかったため白に */
 .hero .note {
   margin: 0;
-  color: #FFFFFF;
+  color: var(--c-white);
 }
 @media (max-width: 760px) {
   .hero {
@@ -531,7 +595,7 @@ address {
   align-items: flex-end;
   min-height: 580px;
   overflow: hidden;
-  background: #10324F;
+  background: var(--c-hero-dark);
 }
 .hero-photo .hero-bg {
   position: absolute;
@@ -551,7 +615,7 @@ address {
 /* PC（広い画面）：写真は右半分に見せ、文字は左の青い地に置く */
 @media (min-width: 1001px) {
   .hero-photo {
-    background: #0068B3;
+    background: var(--c-blue);
   }
   .hero-photo .hero-bg {
     left: auto;
@@ -559,7 +623,7 @@ address {
     object-position: 28% 50%;
   }
   .hero-photo::after {
-    background: linear-gradient(90deg, #0068B3 0%, #0068B3 48%, rgba(0, 104, 179, 0) 58%);
+    background: linear-gradient(90deg, var(--c-blue) 0%, var(--c-blue) 48%, rgba(0, 104, 179, 0) 58%);
   }
   .hero-photo .hero-inner > * {
     max-width: 630px;
@@ -579,7 +643,7 @@ address {
     display: block;
     min-height: 0;
     padding: 0 0 32px;
-    background: #0068B3;
+    background: var(--c-blue);
   }
   .hero-photo .hero-bg {
     position: static;
@@ -622,12 +686,12 @@ address {
 .card,
 .symptom-list li {
   padding: 22px 22px 24px;
-  background: #FFFFFF;
-  border: 2px solid #DDEAF4;
-  border-radius: 16px;
+  background: var(--c-white);
+  border: 2px solid var(--c-border);
+  border-radius: var(--r-card);
 }
 .card-white {
-  background: #FFFFFF;
+  background: var(--c-white);
 }
 .card-icon {
   display: block;
@@ -635,14 +699,14 @@ address {
   height: 36px;
   margin-bottom: 6px;
   fill: none;
-  stroke: #009EFF;
+  stroke: var(--c-blue-line);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .card-num {
   margin: 0 0 2px;
-  color: #0068B3;
+  color: var(--c-blue);
   font-size: 14px;
   font-weight: bold;
 }
@@ -655,7 +719,7 @@ address {
 }
 .card-title-sub {
   display: block;
-  color: #444444;
+  color: var(--c-text-sub);
   font-size: 15px;
   font-weight: normal;
 }
@@ -683,9 +747,9 @@ address {
   justify-content: space-between;
   gap: 12px 24px;
   padding: 20px 24px;
-  background: #FFFFFF;
-  border: 2px solid #DDEAF4;
-  border-radius: 16px;
+  background: var(--c-white);
+  border: 2px solid var(--c-border);
+  border-radius: var(--r-card);
 }
 .recruit-band > div {
   flex: 1 1 360px;
@@ -693,16 +757,12 @@ address {
 }
 .recruit-band-title {
   margin: 0 0 4px;
-  color: #0068B3;
+  color: var(--c-blue);
   font-size: 18px;
 }
 .recruit-band p {
-  color: #444444;
+  color: var(--c-text-sub);
   font-size: 15px;
-}
-.recruit-band .btn {
-  min-height: 48px;
-  font-size: 16px;
 }
 
 /* =========================================================
@@ -720,7 +780,7 @@ address {
 .greeting-photo img {
   width: 100%;
   max-width: 300px;
-  border-radius: 16px;
+  border-radius: var(--r-card);
 }
 .greeting-body {
   flex: 1 1 360px;
@@ -757,12 +817,12 @@ address {
   align-items: center;
   gap: 4px 14px;
   padding: 14px 4px;
-  border-bottom: 2px solid #DDEAF4;
-  color: #222222;
+  border-bottom: 2px solid var(--c-border);
+  color: var(--c-text);
   text-decoration: none;
 }
 .news-list li a:hover .news-title {
-  color: #D9480F;
+  color: var(--c-orange);
   text-decoration: underline;
 }
 .news-meta {
@@ -772,14 +832,14 @@ address {
 .news-cat {
   display: inline-block;
   padding: 0 10px;
-  background: #E6F2FB;
-  border-radius: 6px;
-  color: #0068B3;
+  background: var(--c-blue-pale);
+  border-radius: var(--r-tag);
+  color: var(--c-blue);
   font-weight: bold;
 }
 .news-article {
   padding: 18px 0;
-  border-bottom: 2px solid #DDEAF4;
+  border-bottom: 2px solid var(--c-border);
 }
 .news-article .news-meta {
   margin-bottom: 4px;
@@ -795,9 +855,9 @@ address {
   max-width: 860px;
   margin: 0 auto;
   padding: 32px 24px;
-  background: #FFFDF5;
-  border: 3px solid #E8590C;
-  border-radius: 20px;
+  background: var(--c-cta-bg);
+  border: 3px solid var(--c-orange-line);
+  border-radius: var(--r-card);
   text-align: center;
 }
 .cta-panel .section-title {
@@ -823,20 +883,20 @@ address {
   width: 100%;
   margin: 0 0 20px;
   border-collapse: collapse;
-  background: #FFFFFF;
+  background: var(--c-white);
   font-size: 16px;
 }
 .info-table th,
 .info-table td {
   padding: 10px 12px;
-  border: 2px solid #DDEAF4;
+  border: 2px solid var(--c-border);
   text-align: left;
   vertical-align: top;
 }
 .info-table th {
   width: 30%;
-  background: #EEF5FB;
-  color: #003A66;
+  background: var(--c-blue-pale);
+  color: var(--c-blue-dark);
 }
 @media (max-width: 480px) {
   .info-table th,
@@ -855,20 +915,20 @@ address {
 .price-box {
   margin: 20px 0;
   padding: 18px 20px;
-  background: #FFFFFF;
-  border: 2px solid #DDEAF4;
-  border-radius: 14px;
+  background: var(--c-white);
+  border: 2px solid var(--c-border);
+  border-radius: var(--r-box);
   text-align: center;
 }
 .price-label,
 .price-note {
   margin: 0;
-  color: #444444;
+  color: var(--c-text-sub);
   font-size: 14px;
 }
 .price-value {
   margin: 4px 0;
-  color: #222222;
+  color: var(--c-text);
   font-size: 19px;
   font-weight: bold;
 }
@@ -889,11 +949,11 @@ address {
 }
 .dot-list li::marker,
 .disease-list li::marker {
-  color: #009EFF;
+  color: var(--c-blue-line);
 }
 .disease-list li span {
   display: block;
-  color: #444444;
+  color: var(--c-text-sub);
   font-size: 15px;
 }
 .num-list {
@@ -901,7 +961,7 @@ address {
   padding-left: 1.6em;
 }
 .num-list li::marker {
-  color: #0068B3;
+  color: var(--c-blue);
   font-weight: bold;
 }
 .area-list {
@@ -914,9 +974,9 @@ address {
 }
 .area-list li {
   padding: 4px 14px;
-  background: #FFFFFF;
-  border: 2px solid #CFE0EE;
-  border-radius: 10px;
+  background: var(--c-white);
+  border: 2px solid var(--c-border-menu);
+  border-radius: var(--r-input);
   font-weight: bold;
 }
 .area-links li a {
@@ -936,25 +996,26 @@ address {
   list-style: none;
 }
 .steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: 10px;
   padding: 16px 20px;
-  background: #FFFFFF;
-  border: 2px solid #DDEAF4;
-  border-radius: 14px;
+  background: var(--c-white);
+  border: 2px solid var(--c-border);
+  border-radius: var(--r-box);
 }
 .step-num {
-  display: inline-block;
-  margin: 0 10px 4px 0;
+  margin: 1px 0 0;
   padding: 0 10px;
-  background: #0068B3;
-  border-radius: 6px;
-  color: #FFFFFF;
+  background: var(--c-blue);
+  border-radius: var(--r-tag);
+  color: var(--c-white);
   font-size: 14px;
   font-weight: bold;
 }
-.step-title {
-  display: inline;
-}
 .steps li p:not(.step-num) {
+  grid-column: 1 / -1;
   margin-top: 6px;
   font-size: 16px;
 }
@@ -970,9 +1031,9 @@ address {
 }
 .faq-item {
   padding: 16px 18px;
-  background: #FFFFFF;
-  border: 2px solid #DDEAF4;
-  border-radius: 14px;
+  background: var(--c-white);
+  border: 2px solid var(--c-border);
+  border-radius: var(--r-box);
 }
 .faq dt,
 .faq dd {
@@ -983,7 +1044,7 @@ address {
 }
 .faq dt {
   margin-bottom: 8px;
-  color: #222222;
+  color: var(--c-text);
   font-weight: bold;
 }
 .faq dd {
@@ -996,14 +1057,14 @@ address {
   justify-content: center;
   width: 32px;
   height: 32px;
-  background: #D9480F;
-  border-radius: 6px;
-  color: #FFFFFF;
+  background: var(--c-orange);
+  border-radius: var(--r-tag);
+  color: var(--c-white);
   font-weight: bold;
   line-height: 1;
 }
 .faq-mark-a {
-  background: #0068B3;
+  background: var(--c-blue);
 }
 
 /* =========================================================
@@ -1012,9 +1073,9 @@ address {
 .corner-card {
   margin-bottom: 24px;
   padding: 16px 20px;
-  background: #FFFFFF;
-  border: 2px dashed #F3C98B;
-  border-radius: 14px;
+  background: var(--c-white);
+  border: 2px dashed var(--c-amber-line);
+  border-radius: var(--r-box);
   font-size: 16px;
 }
 .article-body > .section-title {
@@ -1026,29 +1087,29 @@ address {
 .article-notes {
   margin-top: 28px;
   padding-top: 12px;
-  border-top: 2px solid #DDEAF4;
+  border-top: 2px solid var(--c-border);
 }
 /* 対談 */
 .talk {
   margin: 0 0 14px;
   padding: 12px 16px 14px;
-  background: #F2F8FD;
-  border-left: 4px solid #009EFF;
+  background: var(--c-blue-pale);
+  border-left: 4px solid var(--c-blue-line);
   border-radius: 0 12px 12px 0;
 }
 .talk-kitada {
-  background: #FFF8EC;
-  border-left-color: #F3A64B;
+  background: var(--c-amber-pale);
+  border-left-color: var(--c-amber-line);
 }
 .talk-name {
   margin: 0 0 6px;
-  color: #0068B3;
+  color: var(--c-blue);
   font-size: 14px;
   font-weight: bold;
   line-height: 1.4;
 }
 .talk-kitada .talk-name {
-  color: #A04A00;
+  color: var(--c-amber);
 }
 .talk-name::before {
   content: "▼ ";
@@ -1061,7 +1122,7 @@ address {
 }
 .talk-note {
   margin: 20px 0;
-  color: #444444;
+  color: var(--c-text-sub);
   font-size: 15px;
   text-align: center;
 }
@@ -1078,21 +1139,26 @@ address {
   height: auto;
   margin: 0 auto;
   padding: 6px;
-  background: #FFFFFF;
-  border: 2px solid #DDEAF4;
+  background: var(--c-white);
+  border: 2px solid var(--c-border);
   border-radius: 12px;
 }
 .photo-figure img {
   width: 100%;
   max-width: 640px;
   margin: 0 auto;
-  border-radius: 16px;
+  border-radius: var(--r-card);
+}
+/* 無料素材の絵：写真より小さく、角は丸めない */
+.photo-figure-illust img {
+  max-width: 240px;
+  border-radius: 0;
 }
 .figure figcaption,
 .photo-figure figcaption {
   max-width: 480px;
   margin: 8px auto 0;
-  color: #444444;
+  color: var(--c-text-sub);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -1100,9 +1166,9 @@ address {
 .series-card {
   margin: 40px 0 0;
   padding: 0 0 16px;
-  background: #FFFFFF;
-  border: 2px solid #DDEAF4;
-  border-radius: 14px;
+  background: var(--c-white);
+  border: 2px solid var(--c-border);
+  border-radius: var(--r-box);
   overflow: hidden;
 }
 .series-card .series-title {
@@ -1121,8 +1187,11 @@ address {
 .series-list li {
   padding: 3px 0;
 }
+.series-list a {
+  padding: 5px 0;
+}
 .series-current {
-  color: #A04A00;
+  color: var(--c-amber);
   font-weight: bold;
 }
 .series-current::after {
@@ -1130,7 +1199,7 @@ address {
   font-size: 13px;
 }
 .series-future {
-  color: #5A5A5A;
+  color: var(--c-text-sub);
 }
 .series-next {
   margin: 10px 16px 0;
@@ -1145,12 +1214,12 @@ address {
 .column-list li a {
   display: block;
   padding: 14px 4px;
-  border-bottom: 2px solid #DDEAF4;
+  border-bottom: 2px solid var(--c-border);
   text-decoration: none;
 }
 .column-date {
   display: block;
-  color: #A04A00;
+  color: var(--c-amber);
   font-size: 14px;
 }
 .column-title {
@@ -1162,12 +1231,12 @@ address {
 }
 .column-desc {
   display: block;
-  color: #444444;
+  color: var(--c-text-sub);
   font-size: 15px;
   line-height: 1.7;
 }
 .column-list li a:hover .column-title {
-  color: #D9480F;
+  color: var(--c-orange);
 }
 
 /* 記事ページ：読みやすい幅と行間 */
@@ -1198,8 +1267,8 @@ address {
   aspect-ratio: 4 / 3;
   margin-top: 12px;
   overflow: hidden;
-  border: 2px solid #DDEAF4;
-  border-radius: 14px;
+  border: 2px solid var(--c-border);
+  border-radius: var(--r-box);
 }
 .map iframe {
   display: block;
@@ -1224,7 +1293,7 @@ address {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 14px;
+  border-radius: var(--r-box);
 }
 .recruit-video .note {
   text-align: center;
@@ -1239,9 +1308,9 @@ address {
    ========================================================= */
 .contact-box {
   padding: 22px 20px;
-  background: #FFFDF5;
-  border: 3px solid #E8590C;
-  border-radius: 16px;
+  background: var(--c-cta-bg);
+  border: 3px solid var(--c-orange-line);
+  border-radius: var(--r-card);
   text-align: center;
 }
 .contact-box-title {
@@ -1253,9 +1322,9 @@ address {
 .contact-form {
   position: relative;
   padding: 24px 20px;
-  background: #FFFFFF;
-  border: 2px solid #DDEAF4;
-  border-radius: 16px;
+  background: var(--c-white);
+  border: 2px solid var(--c-border);
+  border-radius: var(--r-card);
 }
 .form-row {
   min-width: 0;
@@ -1270,23 +1339,25 @@ address {
   gap: 8px;
   margin-bottom: 6px;
   padding: 0;
-  color: #003A66;
+  color: var(--c-blue-dark);
   font-weight: bold;
 }
 .tag-required,
 .tag-optional {
+  display: inline-block;
   padding: 0 6px;
-  border-radius: 4px;
+  border-radius: var(--r-tag);
   font-size: 13px;
   font-weight: bold;
+  white-space: nowrap;
 }
 .tag-required {
-  background: #D9480F;
-  color: #FFFFFF;
+  background: var(--c-orange);
+  color: var(--c-white);
 }
 .tag-optional {
-  background: #E4E4E4;
-  color: #333333;
+  background: var(--c-gray-bg);
+  color: var(--c-text);
 }
 .contact-form input[type="text"],
 .contact-form input[type="tel"],
@@ -1297,10 +1368,10 @@ address {
   width: 100%;
   min-height: 48px;
   padding: 8px 12px;
-  background: #FFFFFF;
-  border: 2px solid #B9CCDC;
-  border-radius: 10px;
-  color: #222222;
+  background: var(--c-white);
+  border: 2px solid var(--c-input-border);
+  border-radius: var(--r-input);
+  color: var(--c-text);
   font-family: inherit;
   font-size: 17px;
   line-height: 1.5;
@@ -1311,9 +1382,9 @@ address {
 .contact-form input:focus,
 .contact-form select:focus,
 .contact-form textarea:focus {
-  outline: 3px solid #E8590C;
+  outline: 3px solid var(--c-orange-line);
   outline-offset: 0;
-  background: #FFFDF5;
+  background: var(--c-cta-bg);
 }
 .choice-group {
   display: flex;
@@ -1343,14 +1414,14 @@ address {
 .form-error {
   margin-top: 16px;
   padding: 12px 14px;
-  background: #FFFFFF;
-  border: 2px solid #C62828;
-  border-radius: 10px;
-  color: #C62828;
+  background: var(--c-white);
+  border: 2px solid var(--c-error);
+  border-radius: var(--r-input);
+  color: var(--c-error);
   font-weight: bold;
 }
 .form-error a {
-  color: #C62828;
+  color: var(--c-error);
 }
 /* 迷惑メール対策の隠し入力欄（ハニーポット） */
 .hp-field {
@@ -1372,8 +1443,8 @@ address {
    ========================================================= */
 .site-menu {
   padding: 40px 16px;
-  background: #FFFFFF;
-  border-top: 2px solid #DDEAF4;
+  background: var(--c-white);
+  border-top: 2px solid var(--c-border);
 }
 .menu-nav ul {
   display: grid;
@@ -1389,11 +1460,11 @@ address {
   gap: 6px;
   min-height: 48px;
   padding: 6px 12px;
-  background: #FFFFFF;
-  border: 2px solid #CFE0EE;
-  border-radius: 10px;
-  box-shadow: 0 3px 0 #DCE8F2;
-  color: #003A66;
+  background: var(--c-white);
+  border: 2px solid var(--c-border-menu);
+  border-radius: var(--r-input);
+  box-shadow: 0 3px 0 var(--c-menu-shadow);
+  color: var(--c-blue-dark);
   font-size: 15px;
   font-weight: bold;
   line-height: 1.4;
@@ -1401,20 +1472,20 @@ address {
 }
 .menu-nav a::before {
   content: "●";
-  color: #009EFF;
+  color: var(--c-blue-line);
 }
 .menu-nav a:hover {
-  color: #D9480F;
-  border-color: #9CC8E8;
+  color: var(--c-orange);
+  border-color: var(--c-blue-shadow);
 }
 .menu-nav a[aria-current="page"] {
-  background: #FFF8EC;
-  border-color: #F3C98B;
-  color: #A04A00;
+  background: var(--c-amber-pale);
+  border-color: var(--c-amber-line);
+  color: var(--c-amber);
 }
 .menu-nav a[aria-current="page"]::before {
   content: "▶";
-  color: #E8590C;
+  color: var(--c-orange-line);
 }
 .area-band {
   display: flex;
@@ -1423,13 +1494,13 @@ address {
   gap: 4px 18px;
   margin-top: 14px;
   padding: 10px 16px;
-  background: #FFFFFF;
-  border: 2px solid #F3C98B;
+  background: var(--c-white);
+  border: 2px solid var(--c-amber-line);
   border-radius: 12px;
 }
 .area-band-title {
   margin: 0;
-  color: #A04A00;
+  color: var(--c-amber);
   font-weight: bold;
 }
 .area-band ul {
@@ -1446,7 +1517,7 @@ address {
   font-weight: bold;
 }
 .area-band a[aria-current="page"] {
-  color: #A04A00;
+  color: var(--c-amber);
 }
 @media (max-width: 760px) {
   .site-menu {
@@ -1462,8 +1533,8 @@ address {
    ========================================================= */
 .site-footer {
   padding: 28px 16px;
-  background: #0068B3;
-  color: #FFFFFF;
+  background: var(--c-blue);
+  color: var(--c-white);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -1482,14 +1553,18 @@ address {
   font-size: 16px;
   font-weight: bold;
 }
+.footer-links a,
+.site-footer address a {
+  padding: 5px 0;
+}
 .site-footer a {
-  color: #FFFFFF;
+  color: var(--c-white);
 }
 .site-footer a:hover {
-  color: #FFE8D6;
+  color: var(--c-on-blue-hover);
 }
 .site-footer :focus-visible {
-  outline-color: #FFFFFF;
+  outline-color: var(--c-white);
 }
 
 /* =========================================================
@@ -1539,36 +1614,36 @@ address {
    ヘッダー・ページ最後のメニュー・スマホの固定ボタンはD案のまま
    ========================================================= */
 body.is-article {
-  background: #FFFFFF;
+  background: var(--c-white);
 }
 .is-article .page-hero {
-  background: #FAF7F2;
-  color: #222222;
-  border-bottom: 1px solid #DDEAF4;
+  background: var(--c-bg);
+  color: var(--c-text);
+  border-bottom: 1px solid var(--c-border);
 }
 .is-article .page-hero a {
-  color: #0068B3;
+  color: var(--c-blue);
 }
 .is-article .page-hero a:hover {
-  color: #D9480F;
+  color: var(--c-orange);
 }
 .is-article .page-hero :focus-visible {
-  outline-color: #E8590C;
+  outline-color: var(--c-orange-line);
 }
 .is-article .page-title {
-  color: #222222;
+  color: var(--c-text);
 }
 .is-article .breadcrumb {
-  color: #444444;
+  color: var(--c-text-sub);
 }
 .is-article .series-label {
   padding: 0;
   background: none;
   border-radius: 0;
-  color: #0068B3;
+  color: var(--c-blue);
 }
 .is-article .article-meta {
-  color: #444444;
+  color: var(--c-text-sub);
 }
 .is-article .article-meta dt {
   font-weight: normal;
@@ -1580,7 +1655,7 @@ body.is-article {
   background: none;
   border-left: 0;
   border-radius: 0;
-  color: #222222;
+  color: var(--c-text);
   font-size: 22px;
 }
 .is-article .article-body .section-title {
@@ -1596,15 +1671,15 @@ body.is-article {
   width: 40px;
   height: 3px;
   margin-top: 12px;
-  background: #0068B3;
+  background: var(--c-blue);
 }
 .is-article .article-h3::before {
   content: none;
 }
 /* コーナーの説明 */
 .is-article .corner-card {
-  background: #EEF5FB;
-  border: 1px solid #DDEAF4;
+  background: var(--c-blue-pale);
+  border: 1px solid var(--c-border);
   border-radius: 12px;
 }
 /* 会話：箱に入れず、名前を太字にした普通の文章 */
@@ -1619,12 +1694,12 @@ body.is-article {
 .is-article .talk-name {
   display: inline;
   margin: 0;
-  color: #0068B3;
+  color: var(--c-blue);
   font-size: inherit;
   line-height: inherit;
 }
 .is-article .talk-kitada .talk-name {
-  color: #0068B3;
+  color: var(--c-blue);
 }
 .is-article .talk-name::before {
   content: none;
@@ -1650,7 +1725,7 @@ body.is-article {
 }
 /* 連載の記事一覧の箱 */
 .is-article .series-card {
-  border: 1px solid #DDEAF4;
+  border: 1px solid var(--c-border);
   border-radius: 12px;
 }
 .is-article .series-card .series-title {
@@ -1675,7 +1750,7 @@ body.is-article {
 }
 .review-title {
   margin: 0 0 10px;
-  color: #0068B3;
+  color: var(--c-blue);
   font-size: 18px;
 }
 .review-title::before {
@@ -1684,9 +1759,9 @@ body.is-article {
 .gmaps-review-box {
   height: 440px;
   overflow: auto;
-  border: 1px solid #DDEAF4;
+  border: 1px solid var(--c-border);
   border-radius: 8px;
-  background: #FFFFFF;
+  background: var(--c-white);
 }
 .gmaps-review-box gmp-place-details {
   width: 100%;
